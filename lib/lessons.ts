@@ -302,4 +302,154 @@ const avg = expectedValue(6, 10000);
 
 // ==== Exported combined list ====
 
-export const lessons = [...lessons1, ...lessons2, ...lessons3];
+// ==== Chapter 4: Conditionals & Array Methods ====
+
+export const lessons4: Lesson[] = [
+  {
+    id: "4.1",
+    chapter: 4,
+    section: 1,
+    slug: "4.1",
+    free: true,
+    title: "4.1 Conditionals & Branching",
+    intro: "Conditional statements (`if`, `else if`, `else`, and ternary operators) allow your program to make decisions based on runtime boolean expressions.",
+    concept: "Conditional statements (`if`, `else if`, `else`, and ternary operators) allow your program to make decisions based on runtime boolean expressions.",
+    codeExample: `// Conditional branching
+const score = 85;
+
+if (score >= 90) {
+  console.log("Grade: A");
+} else if (score >= 75) {
+  console.log("Grade: B");
+} else {
+  console.log("Grade: C");
+}
+
+// Ternary operator for concise checks
+const status = score >= 75 ? "Passed" : "Review needed";
+console.log(status); // Passed`,
+    inlineExercise: {
+      prompt: "Read the conditional code above. What will `status` be evaluated as when `score` is 70?",
+      type: "read",
+      intro: "Conditional statements (`if`, `else if`, `else`, and ternary operators) allow your program to make decisions based on runtime boolean expressions.",
+      hintStages: [
+        { title: "Evaluate the condition", code: "score >= 75", explanation: "When score is 70, is 70 >= 75 true or false?" },
+        { title: "Ternary operator syntax", code: "condition ? trueValue : falseValue", explanation: "If condition is false, the expression evaluates to the falseValue." },
+        { title: "Result", code: undefined, explanation: "Since 70 >= 75 is false, status evaluates to 'Review needed'." },
+      ],
+      solution: {
+        code: `When \`score\` is 70, \`score >= 75\` evaluates to \`false\`, so the ternary operator returns "Review needed". The console will output "Review needed".`,
+        explanation: "Conditional branching directs program flow. The ternary operator `cond ? a : b` is a concise shorthand for simple if/else assignments.",
+        reasoning: { explanation: "Mastering conditional checks and short-circuiting is essential before handling user input and access control guards in later chapters." },
+      },
+    },
+    chapterExercise: {
+      prompt: "Write a function `checkAccess(age: number, isPro: boolean): string` that returns 'Pro Access' if `isPro` is true, 'Free Access' if `age >= 18`, and 'Restricted' otherwise.",
+      type: "write",
+      hintStages: [
+        { title: "Check Pro status first", code: "if (isPro) return 'Pro Access';", explanation: "Pro users get access regardless of age." },
+        { title: "Check age condition", code: "else if (age >= 18) return 'Free Access';", explanation: "Adults get free access." },
+        { title: "Default return", code: "return 'Restricted';", explanation: "All other cases are restricted." },
+      ],
+      solution: {
+        code: `function checkAccess(age: number, isPro: boolean): string {
+  if (isPro) {
+    return "Pro Access";
+  } else if (age >= 18) {
+    return "Free Access";
+  } else {
+    return "Restricted";
+  }
+}`,
+      },
+      reasoning: { explanation: "Order of evaluation matters in cascading if/else chains. Checking `isPro` first ensures paid subscribers immediately receive access." },
+    },
+    chapterChallenge: {
+      prompt: "Write a function `tierDiscount(price: number, tier: 'free' | 'pro' | 'enterprise'): number` that applies a 0% discount for 'free', 15% discount for 'pro', and 30% discount for 'enterprise', returning the final discounted price.",
+      multiConcept: ["union types", "switch/if-else branching", "arithmetic calculation"],
+      solution: {
+        code: `function tierDiscount(price: number, tier: "free" | "pro" | "enterprise"): number {
+  if (tier === "enterprise") {
+    return price * 0.70;
+  } else if (tier === "pro") {
+    return price * 0.85;
+  } else {
+    return price;
+  }
+}`,
+      },
+      reasoning: { explanation: "Using literal union types (`'free' | 'pro' | 'enterprise'`) ensures type safety so callers cannot pass invalid subscription tiers." },
+    },
+  },
+  {
+    id: "4.2",
+    chapter: 4,
+    section: 2,
+    slug: "4.2",
+    free: false,
+    title: "4.2 Core Array Methods & Visual Aids",
+    intro: "Arrays in TypeScript support powerful built-in methods like `push`, `pop`, `map`, `filter`, `reduce`, `includes`, and `find` for data transformation.",
+    concept: "Arrays in TypeScript support powerful built-in methods like `push`, `pop`, `map`, `filter`, `reduce`, `includes`, and `find` for data transformation.",
+    codeExample: `// Transforming and filtering arrays
+const scores = [45, 88, 92, 60, 75];
+
+// map: transform every element
+const grades = scores.map(s => s >= 80 ? "Pass" : "Review");
+console.log(grades); // ['Review', 'Pass', 'Pass', 'Review', 'Review']
+
+// filter: keep elements matching condition
+const topScores = scores.filter(s => s >= 80);
+console.log(topScores); // [88, 92]
+
+// includes & find
+const hasPerfect = scores.includes(100); // false
+const firstPassing = scores.find(s => s >= 70); // 88`,
+    inlineExercise: {
+      prompt: "What does `scores.filter(s => s >= 80)` return when applied to `[45, 88, 92, 60, 75]`?",
+      type: "read",
+      intro: "Arrays in TypeScript support powerful built-in methods like `push`, `pop`, `map`, `filter`, `reduce`, `includes`, and `find` for data transformation.",
+      hintStages: [
+        { title: "Analyze filter predicate", code: "s >= 88?", explanation: "filter evaluates the condition for each element in the array." },
+        { title: "Test each element", code: "[45(F), 88(T), 92(T), 60(F), 75(F)]", explanation: "Only elements where the condition returns true are kept." },
+        { title: "Final array", code: undefined, explanation: "Returns [88, 92]." },
+      ],
+      solution: {
+        code: "It returns `[88, 92]`. The `filter` method iterates through the array and retains only those elements for which the callback function evaluates to `true`.",
+        explanation: "Unlike `map` which transforms every element 1-to-1, `filter` creates a subset containing only matching elements.",
+        reasoning: { explanation: "Mastering `map` and `filter` early allows you to manipulate collections fluently without writing manual for-loop accumulators." },
+      },
+    },
+    chapterExercise: {
+      prompt: "Write a function `doubleNumbers(numbers: number[]): number[]` that uses the `map` method to return a new array where every number is multiplied by 2.",
+      type: "write",
+      hintStages: [
+        { title: "Use .map()", code: "numbers.map(n => ...)", explanation: "Call map on the input numbers array." },
+        { title: "Multiply by 2", code: "numbers.map(n => n * 2)", explanation: "Return double each number." },
+      ],
+      solution: {
+        code: `function doubleNumbers(numbers: number[]): number[] {
+  return numbers.map(n => n * 2);
+}
+
+const doubled = doubleNumbers([1, 2, 3]); // [2, 4, 6]`,
+      },
+      reasoning: { explanation: "Functional array methods like `map` produce new arrays immutably, avoiding unintended side effects on original data." },
+    },
+    chapterChallenge: {
+      prompt: "Write a function `sumEvenNumbers(numbers: number[]): number` that combines `filter` and `reduce` (or a loop) to sum all even numbers in the array.",
+      multiConcept: ["array filter", "array reduce", "arithmetic accumulation"],
+      solution: {
+        code: `function sumEvenNumbers(numbers: number[]): number {
+  return numbers
+    .filter(n => n % 2 === 0)
+    .reduce((acc, curr) => acc + curr, 0);
+}
+
+const total = sumEvenNumbers([1, 2, 3, 4, 5, 6]); // 2 + 4 + 6 = 12`,
+      },
+      reasoning: { explanation: "Chaining `.filter()` followed by `.reduce()` is an idiomatic functional pattern in TypeScript for selecting and aggregating collection data." },
+    },
+  },
+];
+
+export const lessons = [...lessons1, ...lessons2, ...lessons3, ...lessons4];
